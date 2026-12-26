@@ -7,7 +7,24 @@ value the creative process in your AI art.
   <br>
 </h1>
 
-ArtStamp - a browser extension tool that records the creative process of an AI artist and generates a time stamping certificate on chain of their work. 
+ArtStamp is a Chrome extension that records the creative process behind an AI-generated image and timestamps it on the XRP Ledger, a public blockchain.
+
+## Why
+
+When an image is made with AI, whether copyright protects it can depend on what the person contributed creatively. ArtStamp helps keep evidence of that process: it saves the prompts and images shown on the page as a PDF, records the PDF's hash on-chain, and gives you a timestamp certificate.
+
+A timestamp can help show that a file existed at a given date. It does not prove who made the image, or that copyright protects it.
+
+## ArtStamp or ConvoCatcher?
+
+[ConvoCatcher](https://github.com/linnnnnnh/ConvoCatcher) is a later prototype that tackles the same problem in a different way.
+
+| | ArtStamp | ConvoCatcher |
+|---|---|---|
+| Form | Chrome extension | Discord bot |
+| Works with | Midjourney on Discord, ChatGPT, Stable Diffusion | Discord channels |
+| Reads | The web page you have open | The channel's message history |
+| Records message dates | No | Yes |
 
 ## Installation
 
