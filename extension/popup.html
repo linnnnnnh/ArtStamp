@@ -2,7 +2,9 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="style.css" />
+    <meta charset="utf-8">
+    <title>ArtStamp</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -11,20 +13,12 @@
             <h1>ArtStamp</h1>
         </section>
         <h3>Click to save your creative process and timestamp it!</h3>
-        <!-- <div>
-            <input type="radio" id="dalle" name="aimodels" value="dalle">
-            <label for="dalle">Dall-E</label><br>
-            <input type="radio" id="midjourney" name="aimodels" value="midjourney">
-            <label for="midjourney">Midjourney</label><br>
-            <input type="radio" id="copilot" name="aimodels" value="copilot">
-            <label for="copilot">Copilot</label><br>
-        </div> -->
-        <div>
-            <button id="scrapeAndSave" class="button">Save and timestamp</button>
-        </div>
-        <ul id="promptConversation"></ul>
-        <script type="module" src="popup.js"></script>
+        <button id="scrapeAndSave">Save and timestamp</button>
+        <div id="download"></div>
+        <div id="statusMessage" role="status"></div>
+        <div id="images"></div>
     </div>
+    <script type="module" src="popup.js"></script>
 </body>
 
 </html>

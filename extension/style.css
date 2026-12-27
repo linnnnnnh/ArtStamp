@@ -47,6 +47,11 @@ button:hover {
     background-color: #be7e00;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
 .download-link {
     padding-left: 42px;
     padding-right: 42px;
@@ -90,20 +95,7 @@ h3 {
 }
 
 
-.center {
-    text-align: center;
-}
-
-ul {
-    list-style: none;
-    text-align: left;
-}
-
-.custom-text {
+#statusMessage {
     padding-top: 20px;
     font-size: 15px;
-}
-
-.waiting-message {
-    padding-top: 20px;
 }

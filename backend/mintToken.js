@@ -1,34 +1,37 @@
-const xrpl = require("xrpl");
-require('dotenv').config();
+const xrpl = require('xrpl');
 
-async function mintToken(h) {
-    const client = new xrpl.Client("wss://s.altnet.rippletest.net:51233");
-    await client.connect();
+const XRPL_TESTNET = 'wss://s.altnet.rippletest.net:51233';
 
-    console.log(client.isConnected());
-
-    const wallet = xrpl.Wallet.fromSeed(process.env.XRPL_SECRET);
-
-    // mint the NFT:
-    const tx = {
-        TransactionType: "NFTokenMint",
-        Account: wallet.address,
-        NFTokenTaxon: 0,
-        Flags: xrpl.NFTokenMintFlags.tfTransferable,
-        URI: h,
-        TransferFee: 0
+// Mint an NFT whose URI is the given hash (hex). The date of the transaction is the timestamp.
+async function mintToken(hash) {
+    if (!process.env.XRPL_SECRET) {
+        throw new Error('XRPL_SECRET is missing, see backend/.env.example');
     }
-    console.log(tx);
+    const wallet = xrpl.Wallet.fromSeed(process.env.XRPL_SECRET);
+    const client = new xrpl.Client(XRPL_TESTNET);
 
-    const result = await client.submitAndWait(tx, { autofill: true, wallet });
-    console.log(result);
-    const txDate = result.result.date;
-    const txHash = result.result.hash;
-    const txURI = result.result.URI;
+    try {
+        await client.connect();
 
-    await client.disconnect();
+        const { result } = await client.submitAndWait({
+            TransactionType: 'NFTokenMint',
+            Account: wallet.address,
+            NFTokenTaxon: 0,
+            Flags: xrpl.NFTokenMintFlags.tfTransferable,
+            URI: hash,
+            TransferFee: 0,
+        }, { autofill: true, wallet });
 
-    return { txDate, txHash, txURI };
+        // A transaction can be written to the ledger and still have failed: submitAndWait does not throw then.
+        const outcome = result.meta?.TransactionResult;
+        if (outcome !== 'tesSUCCESS') {
+            throw new Error(`The NFT was not minted: ${outcome}`);
+        }
+
+        return { txDate: result.date, txHash: result.hash, txURI: result.URI };
+    } finally {
+        await client.disconnect();
+    }
 }
 
 module.exports = mintToken;
