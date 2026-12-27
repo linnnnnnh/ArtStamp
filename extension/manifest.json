@@ -8,9 +8,7 @@
     },
     "permissions": [
         "activeTab",
-        "scripting",
-        "storage",
-        "downloads"
+        "scripting"
     ],
     "host_permissions": [
         "http://localhost/*"

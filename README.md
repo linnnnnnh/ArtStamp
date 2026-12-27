@@ -1,6 +1,6 @@
 <h1 align="center">
   <br>
-  <img src="artstamp B.svg" alt="ArtStamp" width="200"></a>
+  <img src="artstamp B.svg" alt="ArtStamp" width="200">
   <br>
   Timestamp your prompt conversation,
 value the creative process in your AI art.
@@ -28,44 +28,65 @@ A timestamp can help show that a file existed at a given date. It does not prove
 
 ## Installation
 
-1. Clone the repository: `git clone git@github.com:linnnnnnh/ArtStamp.git`
-2. Navigate to the project directory: `cd ArtStamp`
-3. Install dependencies:
-   a. `cd backend` -> `npm install`
-   b. `cd frontend` -> `npm install`
-4. Download and install the extension
-   a. Go to https://www.google.com/intl/fr_fr/chrome/ and download Chrome
-   b. In your Chrome explorer, click on Extensions button -> Manage the extensions
-   c. Click on Upload unpacked extension -> choose the folder called Extension and upload it
+You need [Node.js](https://nodejs.org/) 20.9 or later, and Chrome.
 
- ## Technologies
+1. Clone the repository with its frontend, which is a submodule:
+   ```bash
+   git clone --recurse-submodules https://github.com/linnnnnnh/ArtStamp.git
+   cd ArtStamp
+   ```
+2. Install the dependencies:
+   ```bash
+   npm install --prefix backend
+   npm install --prefix frontend
+   ```
+3. Set up the wallet that signs the timestamps:
+   1. Create a **Testnet** wallet with the [XRP faucet](https://xrpl.org/resources/dev-tools/xrp-faucets)
+   2. Copy `backend/.env.example` to `backend/.env` and paste the seed of the wallet after `XRPL_SECRET=`
+4. Install the extension: open `chrome://extensions`, turn on **Developer mode**, click on **Load unpacked** and choose the `extension` folder
 
- 1. XRP Ledger: https://xrpl.org/
- 2. SHA256
- 3. NEXT.JS
+## Technologies
+
+1. XRP Ledger: https://xrpl.org/
+2. SHA-256
+3. Next.js
 
 ## Usage
 
-bash
-
-1. `cd backend` 
-```
-node server.js
-```
-2. `cd frontend` 
-```
-npm run dev
-```
-3. Choose eather Midjourney on Discord, ChatGPT 4 or Stable Diffusion
+1. Start the backend, on port 3000:
+   ```bash
+   cd backend
+   npm start
+   ```
+2. In another terminal, start the frontend, on port 3001:
+   ```bash
+   cd frontend
+   npm run dev -- -p 3001
+   ```
+3. Choose either Midjourney on Discord, ChatGPT or Stable Diffusion
 4. Start your creative process to create your AI generated artwork
 5. Once you finish, scroll the webpage up to your first prompt
-6. Click on the extension you uploaded
-7. Click on the button Save and timestamp
-8. Follow the instructions
+6. Click on the ArtStamp extension, then on **Save and timestamp**
+7. Keep the popup open until the download is ready, then follow the instructions
 
-NFT hash checking: https://testnet.xrpl.org/
-SHA256 checksum online tool: https://emn178.github.io/online-tools/sha256_checksum.html
+The backend also keeps a copy of each PDF and its certificate in `backend/storage`. Keep the PDF exactly as it is: any change to the file changes its hash, and it no longer matches the timestamp.
+
+- NFT hash checking: https://testnet.xrpl.org/
+- SHA-256 checksum online tool: https://emn178.github.io/online-tools/sha256_checksum.html
+
+## Limitations
+
+- Timestamps are recorded on the XRPL **Testnet**, which can be reset: they are for demonstration and not lasting evidence.
+- Emoji and non-Latin characters are written in the PDF as their Unicode code point, for example `[U+1F431]`.
+- The extension relies on the structure of the supported websites, and may need an update when they change.
+
+## Tests
+
+```bash
+cd backend
+npm test
+```
 
 ## Note
 
-The Frontend folder is a fork from another repo belonging to the owner of this project.
+The `frontend` folder is a submodule: [ArtStamp_Website](https://github.com/linnnnnnh/ArtStamp_Website), another repository of the owner of this project.
